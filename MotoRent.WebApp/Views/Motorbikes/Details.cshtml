@@ -15,7 +15,7 @@
 
 <div class="row g-4">
     <div class="col-12 col-md-6">
-        <img src="@(bike.ImageUrl ?? Url.Content("~/images/no-image.svg"))"
+        <img src="@(string.IsNullOrWhiteSpace(bike.ImageUrl) ? Url.Content("~/images/no-image.svg") : bike.ImageUrl)"
              onerror="this.onerror=null;this.src='@Url.Content("~/images/no-image.svg")';"
              class="rounded bike-detail-img" alt="@bike.ModelName" />
     </div>

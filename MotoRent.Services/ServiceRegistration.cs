@@ -28,14 +28,15 @@ public static class ServiceRegistration
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IUserService, UserService>();
         services.AddScoped<IDashboardService, DashboardService>();
-        services.AddScoped<IPaymentService, PaymentService>();
-        services.AddScoped<IEmailService, EmailService>();
+        services.AddScoped<IPaymentService, PaymentService>(); 
+
 
         // Services - Dev 3 (Rentals, Reviews): thêm ở đây
         services.AddScoped<IRentalService, RentalService>();
         services.AddScoped<IReviewService, ReviewService>();
 
-
+        // Email Service
+        services.AddScoped<IEmailService, EmailService>();     // <-- Thêm dòng này để fix lỗi chính
 
 
         return services;

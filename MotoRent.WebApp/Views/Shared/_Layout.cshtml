@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="utf-8" />
@@ -9,42 +9,48 @@
     <link rel="stylesheet" href="~/MotoRent.WebApp.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand fw-bold text-primary" asp-area="" asp-controller="Home" asp-action="Index">MotoRent</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+    @{
+    var area = ViewContext.RouteData.Values["area"]?.ToString();
+    var ctrl = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Act(string c, string a = "") => string.Equals(ctrl, c, StringComparison.OrdinalIgnoreCase) && string.Equals(area ?? "", a, StringComparison.OrdinalIgnoreCase) ? " active" : "";
+    var isAdminArea = string.Equals(area, "Admin", StringComparison.OrdinalIgnoreCase);
+}
+<header>
+        <nav class="navbar navbar-expand-lg navbar-dark app-navbar">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index"><span class="brand-mark">M</span>MotoRent</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <div class="navbar-collapse collapse justify-content-between" id="mainNavbar">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Trang chủ</a>
+                            <a class="nav-link@(Act("Home"))" asp-area="" asp-controller="Home" asp-action="Index">Trang chủ</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Motorbikes" asp-action="Index">Thuê xe</a>
+                            <a class="nav-link@(Act("Motorbikes"))" asp-area="" asp-controller="Motorbikes" asp-action="Index">Thuê xe</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Branches" asp-action="Index">Chi nhánh</a>
+                            <a class="nav-link@(Act("Branches"))" asp-area="" asp-controller="Branches" asp-action="Index">Chi nhánh</a>
                         </li>
                         @if (User.IsInRole(AppRoles.Customer))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark fw-semibold" asp-area="" asp-controller="Rentals" asp-action="MyRentals">Đơn thuê của tôi</a>
+                                <a class="nav-link@(Act("Rentals"))" asp-area="" asp-controller="Rentals" asp-action="MyRentals">Đơn thuê của tôi</a>
                             </li>
                         }
                         @if (User.IsInRole(AppRoles.Admin) || User.IsInRole(AppRoles.Staff))
                         {
                             <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Quản trị</a>
+                                <a class="nav-link dropdown-toggle@(isAdminArea ? " active" : "")" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Quản trị</a>
                                 <ul class="dropdown-menu">
                                     @if (User.IsInRole(AppRoles.Admin))
                                     {
                                         <li><a class="dropdown-item" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Tổng quan</a></li>
                                         <li><hr class="dropdown-divider"></li>
                                     }
-                                    <li><a class="dropdown-item fw-semibold" asp-area="Admin" asp-controller="Rentals" asp-action="Index">Đơn thuê xe</a></li>
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="Rentals" asp-action="Index">Đơn thuê xe</a></li>
                                     <li><a class="dropdown-item" asp-area="Admin" asp-controller="Payments" asp-action="Index">Thanh toán</a></li>
                                     <li><a class="dropdown-item" asp-area="Admin" asp-controller="Maintenances" asp-action="Index">Bảo dưỡng</a></li>
                                     <li><hr class="dropdown-divider"></li>
@@ -67,8 +73,8 @@
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle text-dark fw-semibold" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    👤 @User.Identity.Name
+                                <a class="nav-link dropdown-toggle user-chip" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <span class="user-avatar" aria-hidden="true">@(string.IsNullOrEmpty(User.Identity.Name) ? "U" : User.Identity.Name.Substring(0, 1))</span><span>@User.Identity.Name</span>
                                 </a>
                                 <ul class="dropdown-menu dropdown-menu-end">
                                     @if (User.IsInRole(AppRoles.Customer))
@@ -91,10 +97,10 @@
                         else
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Auth" asp-action="Login">Đăng nhập</a>
+                                <a class="nav-link" asp-area="" asp-controller="Auth" asp-action="Login">Đăng nhập</a>
                             </li>
                             <li class="nav-item">
-                                <a class="btn btn-primary btn-sm ms-sm-2 mt-1 mt-sm-1" asp-area="" asp-controller="Auth" asp-action="Register">Đăng ký</a>
+                                <a class="btn btn-register btn-sm ms-lg-2 mt-1 mt-lg-0" asp-area="" asp-controller="Auth" asp-action="Register">Đăng ký</a>
                             </li>
                         }
                     </ul>
@@ -102,17 +108,13 @@
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+    <div class="container app-container">
+        <main role="main">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - MotoRent - Cửa hàng cho thuê xe máy
-        </div>
-    </footer>
+    <partial name="_Footer" />
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

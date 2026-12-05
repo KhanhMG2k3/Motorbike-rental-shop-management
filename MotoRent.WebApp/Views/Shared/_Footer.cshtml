@@ -1,0 +1,92 @@
+﻿@inject IConfiguration Configuration
+@{
+    var address = Configuration["Footer:Address"];
+    var phone = Configuration["Footer:Phone"];
+    var email = Configuration["Footer:Email"];
+    var hours = Configuration["Footer:WorkingHours"];
+    var hasContact = !string.IsNullOrWhiteSpace(address) || !string.IsNullOrWhiteSpace(phone)
+                     || !string.IsNullOrWhiteSpace(email) || !string.IsNullOrWhiteSpace(hours);
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+}
+<footer class="app-footer">
+    <div class="container">
+        <div class="row g-4 footer-main">
+            <div class="col-12 col-md-6 col-lg-4">
+                <a class="footer-logo" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="brand-mark">M</span>MotoRent
+                </a>
+                <p class="footer-tagline">Thuê xe máy minh bạch, hành trình trọn vẹn.</p>
+                <p class="footer-text">MotoRent cung cấp dịch vụ cho thuê xe máy tiện lợi, minh bạch và đáng tin cậy, giúp khách hàng dễ dàng lựa chọn phương tiện phù hợp cho mọi hành trình.</p>
+            </div>
+
+            <div class="col-6 col-md-3 col-lg-2 offset-lg-1">
+                <h2 class="footer-heading">Liên kết nhanh</h2>
+                <ul class="footer-links">
+                    <li><a asp-area="" asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+                    <li><a asp-area="" asp-controller="Motorbikes" asp-action="Index">Thuê xe máy</a></li>
+                    <li><a asp-area="" asp-controller="Branches" asp-action="Index">Chi nhánh</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-md-3 col-lg-2">
+                <h2 class="footer-heading">Hỗ trợ khách hàng</h2>
+                <ul class="footer-links">
+                    @if (isAuthenticated)
+                    {
+                        if (User.IsInRole(AppRoles.Customer))
+                        {
+                            <li><a asp-area="" asp-controller="Rentals" asp-action="MyRentals">Đơn thuê của tôi</a></li>
+                            <li><a asp-area="" asp-controller="Payments" asp-action="My">Lịch sử thanh toán</a></li>
+                        }
+                        <li><a asp-area="" asp-controller="Auth" asp-action="Profile">Hồ sơ cá nhân</a></li>
+                        <li><a asp-area="" asp-controller="Auth" asp-action="ChangePassword">Đổi mật khẩu</a></li>
+                    }
+                    else
+                    {
+                        <li><a asp-area="" asp-controller="Auth" asp-action="Login">Đăng nhập</a></li>
+                        <li><a asp-area="" asp-controller="Auth" asp-action="Register">Đăng ký</a></li>
+                        <li><a asp-area="" asp-controller="Auth" asp-action="ForgotPassword">Quên mật khẩu</a></li>
+                    }
+                </ul>
+            </div>
+
+            @if (hasContact)
+            {
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h2 class="footer-heading">Thông tin liên hệ</h2>
+                    <ul class="footer-contact">
+                        @if (!string.IsNullOrWhiteSpace(address))
+                        {
+                            <li><span class="footer-label">Địa chỉ</span>@address</li>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(phone))
+                        {
+                            <li><span class="footer-label">Điện thoại</span><a href="tel:@phone.Replace(" ", "")">@phone</a></li>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(email))
+                        {
+                            <li><span class="footer-label">Email</span><a href="mailto:@email">@email</a></li>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(hours))
+                        {
+                            <li><span class="footer-label">Giờ làm việc</span>@hours</li>
+                        }
+                    </ul>
+                </div>
+            }
+            else
+            {
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h2 class="footer-heading">Thông tin liên hệ</h2>
+                    <p class="footer-text mb-2">Địa chỉ, số điện thoại và giờ mở cửa của từng cơ sở được hiển thị tại trang Chi nhánh.</p>
+                    <a class="footer-cta" asp-area="" asp-controller="Branches" asp-action="Index">Xem danh sách chi nhánh &rarr;</a>
+                </div>
+            }
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 MotoRent. All rights reserved.</span>
+            <span class="footer-bottom-note">MotoRent &middot; Hệ thống quản lý cho thuê xe máy</span>
+        </div>
+    </div>
+</footer>

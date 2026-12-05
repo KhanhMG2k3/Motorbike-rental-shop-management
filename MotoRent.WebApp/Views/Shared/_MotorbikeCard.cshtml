@@ -1,8 +1,8 @@
 @model MotorbikeDto
 
 <div class="card h-100 bike-card">
-    <a asp-area="" asp-controller="Motorbikes" asp-action="Details" asp-route-id="@Model.MotorbikeId">
-        <img src="@(Model.ImageUrl ?? Url.Content("~/images/no-image.svg"))"
+    <a asp-area="" asp-controller="Motorbikes" asp-action="Details" asp-route-id="@Model.MotorbikeId" class="bike-card-media">
+        <img src="@(string.IsNullOrWhiteSpace(Model.ImageUrl) ? Url.Content("~/images/no-image.svg") : Model.ImageUrl)"
              onerror="this.onerror=null;this.src='@Url.Content("~/images/no-image.svg")';"
              class="card-img-top bike-card-img" alt="@Model.ModelName" loading="lazy" />
     </a>

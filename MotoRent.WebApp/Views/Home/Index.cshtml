@@ -1,8 +1,49 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Trang chủ";
+    var isStaff = User.IsInRole(AppRoles.Admin) || User.IsInRole(AppRoles.Staff);
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<section class="hero mb-4">
+    <h1 class="mb-3">Thuê xe máy nhanh chóng, minh bạch và tiện lợi</h1>
+    <p class="lead mb-4">MotoRent cung cấp dịch vụ cho thuê xe máy tại nhiều chi nhánh, với quy trình đặt xe, thanh toán và theo dõi đơn thuê rõ ràng.</p>
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-light btn-lg" asp-area="" asp-controller="Motorbikes" asp-action="Index">Xem danh sách xe</a>
+        <a class="btn btn-outline-light btn-lg" asp-area="" asp-controller="Branches" asp-action="Index">Tìm chi nhánh</a>
+        @if (!(User.Identity?.IsAuthenticated ?? false))
+        {
+            <a class="btn btn-outline-light btn-lg" asp-area="" asp-controller="Auth" asp-action="Register">Đăng ký tài khoản</a>
+        }
+    </div>
+</section>
+
+<div class="row g-3 mb-4">
+    <div class="col-12 col-md-4">
+        <div class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">🏍</div>
+            <h2 class="h5">Đa dạng dòng xe</h2>
+            <p class="text-muted mb-0">Lọc xe theo hãng, loại xe, chi nhánh và khoảng giá để chọn được xe phù hợp.</p>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">📍</div>
+            <h2 class="h5">Nhiều chi nhánh</h2>
+            <p class="text-muted mb-0">Xem địa chỉ, giờ mở cửa và thông tin liên hệ của từng chi nhánh.</p>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">🧾</div>
+            <h2 class="h5">Theo dõi đơn thuê</h2>
+            <p class="text-muted mb-0">Quản lý đơn thuê và lịch sử thanh toán của bạn ở một nơi duy nhất.</p>
+        </div>
+    </div>
 </div>
+
+@if (isStaff)
+{
+    <div class="alert alert-info d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span>Bạn đang đăng nhập với quyền quản trị.</span>
+        <a class="btn btn-sm btn-primary" asp-area="Admin" asp-controller="Rentals" asp-action="Index">Đến trang quản lý đơn thuê</a>
+    </div>
+}

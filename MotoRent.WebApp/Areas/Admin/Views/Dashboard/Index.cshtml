@@ -1,4 +1,4 @@
-@model DashboardViewModel
+﻿@model DashboardViewModel
 @{
     ViewData["Title"] = "Tổng quan & Thống kê";
 }
@@ -30,43 +30,43 @@
 <!-- KPI Cards -->
 <div class="row g-3 mb-4">
     <div class="col-12 col-sm-6 col-xl-3">
-        <div class="card border-0 shadow-sm bg-primary text-white p-3 h-100">
-            <div class="small opacity-75">
+        <div class="card kpi-card kpi-primary h-100">
+            <div class="kpi-label">
                 Doanh thu tháng @Model.Summary.SelectedMonth/@Model.Summary.SelectedYear
                 @if (Model.Summary.SelectedMonth == DateTime.Now.Month && Model.Summary.SelectedYear == DateTime.Now.Year)
                 {
                     <span>(tháng này)</span>
                 }
             </div>
-            <div class="h3 fw-bold my-1">@DisplayHelper.Money(Model.Summary.ThisMonthRevenue)</div>
-            <div class="small opacity-75">Tổng: @DisplayHelper.Money(Model.Summary.TotalRevenue)</div>
+            <div class="kpi-value">@DisplayHelper.Money(Model.Summary.ThisMonthRevenue)</div>
+            <div class="kpi-note">Tổng: @DisplayHelper.Money(Model.Summary.TotalRevenue)</div>
         </div>
     </div>
     <div class="col-12 col-sm-6 col-xl-3">
-        <div class="card border-0 shadow-sm bg-success text-white p-3 h-100">
-            <div class="small opacity-75">Đơn thuê đã hoàn thành</div>
-            <div class="h3 fw-bold my-1">@Model.Summary.CompletedRentals</div>
-            <div class="small opacity-75">Giao dịch đã kết thúc & thanh toán</div>
+        <div class="card kpi-card kpi-success h-100">
+            <div class="kpi-label">Đơn thuê đã hoàn thành</div>
+            <div class="kpi-value">@Model.Summary.CompletedRentals</div>
+            <div class="kpi-note">Giao dịch đã kết thúc & thanh toán</div>
         </div>
     </div>
     <div class="col-12 col-sm-6 col-xl-3">
-        <div class="card border-0 shadow-sm bg-info text-dark p-3 h-100">
-            <div class="small opacity-75">Tình trạng đội xe</div>
-            <div class="h3 fw-bold my-1">@Model.Summary.AvailableMotorbikes / @Model.Summary.TotalMotorbikes</div>
-            <div class="small">
+        <div class="card kpi-card kpi-info h-100">
+            <div class="kpi-label">Tình trạng đội xe</div>
+            <div class="kpi-value">@Model.Summary.AvailableMotorbikes / @Model.Summary.TotalMotorbikes</div>
+            <div class="kpi-note">
                 <span class="badge bg-light text-dark">@Model.Summary.RentedMotorbikes đang thuê</span>
                 <span class="badge bg-warning text-dark">@Model.Summary.MaintenanceMotorbikes bảo dưỡng</span>
             </div>
         </div>
     </div>
     <div class="col-12 col-sm-6 col-xl-3">
-        <div class="card border-0 shadow-sm bg-dark text-white p-3 h-100 d-flex flex-column justify-content-between">
+        <div class="card kpi-card kpi-slate h-100 d-flex flex-column justify-content-between">
             <div>
-                <div class="small opacity-75">Thành viên hệ thống</div>
-                <div class="h3 fw-bold my-1">@Model.Summary.TotalCustomers</div>
-                <div class="small opacity-75">Khách hàng (@Model.Summary.TotalStaff nhân viên)</div>
+                <div class="kpi-label">Thành viên hệ thống</div>
+                <div class="kpi-value">@Model.Summary.TotalCustomers</div>
+                <div class="kpi-note">Khách hàng (@Model.Summary.TotalStaff nhân viên)</div>
             </div>
-            <a asp-area="Admin" asp-controller="Users" asp-action="Index" class="btn btn-sm btn-outline-light mt-2">Quản lý tài khoản &rarr;</a>
+            <a asp-area="Admin" asp-controller="Users" asp-action="Index" class="btn btn-sm btn-outline-primary mt-2 align-self-start">Quản lý tài khoản &rarr;</a>
         </div>
     </div>
 </div>
@@ -74,9 +74,9 @@
 <!-- Biểu đồ Chart.js -->
 <div class="row g-3 mb-4">
     <div class="col-12">
-        <div class="card border-0 shadow-sm p-3">
+        <div class="card p-3">
             <h2 class="h6 fw-bold mb-3">Biểu đồ doanh thu 12 tháng – Năm @Model.SelectedYear</h2>
-            <div style="height: 320px;">
+            <div class="chart-box">
                 <canvas id="revenueChart"></canvas>
             </div>
         </div>
@@ -84,7 +84,7 @@
 </div>
 
 <!-- Bảng Top xe -->
-<div class="card border-0 shadow-sm p-3 mb-4">
+<div class="card p-3 mb-4">
     <h2 class="h6 fw-bold mb-3">Top 10 xe mang lại doanh thu cao nhất</h2>
     <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
@@ -168,23 +168,23 @@
                         {
                             label: 'Tiền thuê xe',
                             data: rentalValues,
-                            backgroundColor: 'rgba(13, 110, 253, 0.7)',
-                            borderColor: 'rgb(13, 110, 253)',
+                            backgroundColor: 'rgba(30, 58, 138, 0.8)',
+                            borderColor: 'rgb(30, 58, 138)',
                             borderWidth: 1
                         },
                         {
                             label: 'Phí phạt / phụ thu',
                             data: penaltyValues,
-                            backgroundColor: 'rgba(255, 193, 7, 0.7)',
-                            borderColor: 'rgb(255, 193, 7)',
+                            backgroundColor: 'rgba(217, 119, 6, 0.75)',
+                            borderColor: 'rgb(217, 119, 6)',
                             borderWidth: 1
                         },
                         {
                             label: 'Tổng doanh thu',
                             data: totalValues,
                             type: 'line',
-                            borderColor: 'rgb(25, 135, 84)',
-                            backgroundColor: 'rgba(25, 135, 84, 0.1)',
+                            borderColor: 'rgb(21, 128, 61)',
+                            backgroundColor: 'rgba(21, 128, 61, 0.08)',
                             borderWidth: 2,
                             fill: true,
                             tension: 0.3
